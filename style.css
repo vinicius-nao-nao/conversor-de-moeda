@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* IMAGEM DE FUNDO DO VECTEEZY QUE VOCÊ ESCOLHEU */
+    background-color: #593c22; /* Cor de segurança caso a internet caia */
+    background-image: url("https://static.vecteezy.com/system/resources/previews/002/948/788/non_2x/pixel-minecraft-style-land-background-vector.jpg");
+    background-size: cover; /* Faz a imagem cobrir a tela inteira */
+    background-position: center bottom; /* Foca mais na parte da terra/grama */
+    background-attachment: fixed; /* Deixa o fundo parado enquanto a tela mexe */
+    background-repeat: no-repeat;
+    
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Esconde a barra de rolagem da chuva de minhocas */
+}
+
+/* =========================================
+   CHUVA DE MINHOCAS
+   ========================================= */
+#worm-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Deixa o mouse atravessar as minhocas */
+    z-index: 1; /* Fica atrás do app */
+}
+
+.falling-worm {
+    position: absolute;
+    top: -50px;
+    animation-name: rainWorms;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes rainWorms {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+}
+
+/* =========================================
+   INTERFACE DO APLICATIVO
+   ========================================= */
+.app-container {
+    background-color: rgba(62, 39, 35, 0.95); /* Fundo escuro levemente transparente */
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+    border: 4px solid #2e1c18; /* Borda grossa estilo jogo */
+    border-top: 6px solid #ff8a80; /* Destaque rosa minhoca */
+    position: relative;
+    z-index: 10; /* Fica na FRENTE da chuva de minhocas */
+    backdrop-filter: blur(3px); /* Deixa o fundo levemente embaçado atrás da caixinha */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff8a80;
+    text-shadow: 2px 2px 0px #000; /* Sombra estilo jogo */
+}
+
+header p {
+    font-size: 14px;
+    color: #bcaaa4;
+    margin-top: 5px;
+    text-shadow: 1px 1px 0px #000;
+}
+
+.input-group, .select-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #ff8a80;
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0px #000;
+}
+
+input, select {
+    background-color: rgba(46, 28, 24, 0.9);
+    border: 2px solid #5d4037;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #ff8a80;
+}
+
+.error-msg {
+    color: #ff5252;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+.currencies-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.select-wrapper {
+    flex: 1;
+}
+
+.btn-swap {
+    background-color: #ff8a80;
+    border: 2px solid #2e1c18;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.3s, background-color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.5); /* Botão 3D */
+}
+
+.btn-swap:hover {
+    background-color: #ff5252;
+    transform: rotate(180deg);
+}
+
+.btn-swap:active {
+    transform: rotate(180deg) translateY(4px);
+    box-shadow: 0 0 0 rgba(0,0,0,0.5);
+}
+
+.result-panel {
+    background-color: rgba(26, 16, 13, 0.9);
+    padding: 25px;
+    border-radius: 8px;
+    border: 2px solid #3e2723;
+    text-align: center;
+    margin-top: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#final-result {
+    font-size: 32px;
+    color: #aed581; /* Verde folha */
+    font-weight: bold;
+}
+
+.rate-info {
+    font-size: 12px;
+    color: #bcaaa4;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loading {
+    color: #ff8a80;
+    font-style: italic;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
